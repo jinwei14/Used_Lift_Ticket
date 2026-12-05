@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4dd">
+  <title>雪票接力 · 滑雪残票交易板</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./mountain.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">❄</span><strong>雪票接力</strong></div>
+      <button id="open-post" class="button primary" type="button"><b aria-hidden="true">＋</b> 发布残票</button>
+    </header>
+    <main>
+      <section class="hero panel" aria-labelledby="hero-title">
+        <div class="hero-copy"><time class="ticket-stub" id="board-date"></time>
+          <h1 id="hero-title">滑雪残票<br><em>交易板</em></h1>
+          <p>找残票，约雪友。<br>约好时间，在雪场交接。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><canvas id="alpine" width="560" height="300"></canvas></div>
+      </section>
+      <div class="stats" aria-label="票源统计（含示例）">
+        <div class="stat sun"><span>可出残票</span><strong id="sell-count">0</strong></div>
+        <div class="stat rose"><span>正在求票</span><strong id="buy-count">0</strong></div>
+        <div class="stat sky"><span>涉及雪场</span><strong id="resort-count">0</strong></div>
+      </div>
+      <section aria-labelledby="board-title">
+        <div class="board-head"><h2 id="board-title">残票广场</h2><span id="result-count" aria-live="polite"></span></div>
+        <div class="toolbar">
+          <div id="filters" class="segmented" role="group" aria-label="按发布类型筛选">
+            <button type="button" data-kind="all" aria-pressed="true">全部</button>
+            <button type="button" data-kind="sell" aria-pressed="false">出残票</button>
+            <button type="button" data-kind="buy" aria-pressed="false">收残票</button>
+          </div>
+          <select id="resort-filter" aria-label="按滑雪场筛选"><option value="">全部雪场</option></select>
+        </div>
+        <div id="list" class="list"></div>
+      </section>
+    </main>
+    <footer>纯前端预览 · 你的发布仅保存在当前浏览器，示例票源仅供体验。</footer>
+  </div>
+  <dialog id="post-dialog" aria-labelledby="post-title">
+    <div class="dialog-head"><h2 id="post-title">发布残票</h2><button type="button" class="close" aria-label="关闭发布表单">×</button></div>
+    <form id="post-form">
+      <fieldset class="kind-choice"><legend>发布类型</legend>
+        <label><input type="radio" name="kind" value="sell" checked> 我要出残票</label>
+        <label><input type="radio" name="kind" value="buy"> 我要收残票</label>
+      </fieldset>
+      <div class="fields">
+        <label>滑雪场<input name="resort" list="resorts" placeholder="选择或输入雪场" required maxlength="40"></label>
+        <datalist id="resorts"></datalist>
+        <label>微信号<input name="wechat" placeholder="用于联系交接" required maxlength="64" autocapitalize="none" spellcheck="false"></label>
+        <label>交易日期<input name="date" type="date" required></label>
+        <label><span id="handoff-label">交接时间（你滑到几点）</span><input name="handoff" type="time" required></label>
+        <label id="start-field" hidden>想从几点开始滑<input name="start" type="time" disabled></label>
+        <label><span id="end-label">雪票有效至</span><input name="end" type="time" required></label>
+        <label>交易地点<input name="place" placeholder="如 将军山 A 区雪具大厅" required maxlength="80"></label>
+        <label class="wide">描述信息<textarea name="description" rows="3" placeholder="可填写票种、价格和碰面细节" required maxlength="500"></textarea></label>
+      </div>
+      <p class="form-note">发布后仅在当前浏览器可见。</p>
+      <p id="form-error" role="alert" hidden></p>
+      <button class="button primary submit" type="submit">确认发布</button>
+    </form>
+  </dialog>
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-head"><h2 id="contact-title">微信联系</h2><button type="button" class="close" aria-label="关闭联系方式">×</button></div>
+    <p id="contact-context"></p><div id="wechat-id"></div><button class="button primary" id="copy" type="button">复制微信号</button>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
